@@ -1,0 +1,16 @@
+name = "master-web-formulir-pro-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "master-web-formulir-pro-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[triggers]
+crons = ["*/2 * * * *"]
+
+[vars]
+GAS_WEBHOOK_URL = "https://script.google.com/macros/s/REPLACE_WITH_GAS_DEPLOYMENT_ID/exec"
+SYNC_SECRET = "REPLACE_WITH_STRONG_SYNC_SECRET"
+TURNSTILE_SECRET_KEY = "REPLACE_WITH_CLOUDFLARE_TURNSTILE_SECRET_KEY"
