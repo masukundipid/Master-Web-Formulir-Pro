@@ -1,7 +1,7 @@
 const FORM_OPEN = true;
-const WORKER_API_URL = "https://master-web-formulir-pro-worker.example.workers.dev/api/submit";
+const WORKER_API_URL = "https://master-web-formulir-pro-worker.masukundip-id.workers.dev/api/submit";
 const FAVICON_URL = "assets/img/favicon.png";
-const HEADER_BANNER_URL = "assets/img/header-banner.webp";
+const HEADER_BANNER_URL = "";
 const HEADER_BANNER_ALT = "Banner Pendaftaran Acara";
 const EVENT_TITLE = "Formulir Pendaftaran Peserta";
 const EVENT_SUBTITLE = "Silakan lengkapi formulir di bawah ini dan unggah bukti pembayaran sesuai nominal unik.";
