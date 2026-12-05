@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informasi Penutupan Pendaftaran">
+  <title>Pendaftaran Ditutup</title>
+  <link id="site-favicon" rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <main class="page-shell">
+    <article class="form-card status-card">
+      <div class="status-pill status-pill-neutral">PENDAFTARAN DITUTUP</div>
+      <h1 id="closed-title" class="status-heading">Pendaftaran Saat Ini Telah Ditutup</h1>
+      <p class="status-description">Mohon maaf, penerimaan pendaftaran untuk kegiatan ini sedang ditutup atau kuota peserta telah terpenuhi.</p>
+
+      <div class="alert-box alert-info">
+        Bagi peserta yang sudah mengirimkan formulir dan bukti pembayaran sebelumnya, proses verifikasi dan pengiriman tiket QR Code ke email tetap berjalan sesuai jadwal panitia.
+      </div>
+    </article>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var faviconEl = document.getElementById("site-favicon");
+      if (faviconEl && typeof FAVICON_URL === "string" && FAVICON_URL.trim() !== "") {
+        faviconEl.href = FAVICON_URL.trim();
+      }
+      if (typeof EVENT_TITLE === "string" && EVENT_TITLE.trim() !== "") {
+        document.title = "Pendaftaran Ditutup - " + EVENT_TITLE.trim();
+        var headingEl = document.getElementById("closed-title");
+        if (headingEl) {
+          headingEl.textContent = "Pendaftaran " + EVENT_TITLE.trim() + " Telah Ditutup";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
