@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pengiriman Pendaftaran Gagal">
+  <title>Pengiriman Gagal</title>
+  <link id="site-favicon" rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <main class="page-shell">
+    <article class="form-card status-card">
+      <div class="status-pill status-pill-danger">PENGIRIMAN GAGAL</div>
+      <h1 class="status-heading">Pendaftaran Belum Berhasil Diproses</h1>
+      <p id="failure-message" class="status-description">Terjadi gangguan koneksi jaringan atau server sedang sibuk saat memproses pendaftaran Anda. Data Anda belum tersimpan di sistem.</p>
+
+      <div class="alert-box alert-info">
+        Pastikan koneksi internet Anda stabil dan ukuran file bukti pembayaran tidak melebihi batas yang ditentukan, lalu silakan coba kirim ulang formulir.
+      </div>
+
+      <div class="status-actions">
+        <a href="index.html" class="btn btn-primary btn-block">Kembali ke Formulir Pendaftaran</a>
+      </div>
+    </article>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var faviconEl = document.getElementById("site-favicon");
+      if (faviconEl && typeof FAVICON_URL === "string" && FAVICON_URL.trim() !== "") {
+        faviconEl.href = FAVICON_URL.trim();
+      }
+      if (typeof EVENT_TITLE === "string" && EVENT_TITLE.trim() !== "") {
+        document.title = "Pengiriman Gagal - " + EVENT_TITLE.trim();
+      }
+      var lastErr = sessionStorage.getItem("mwfp_last_error");
+      var msgEl = document.getElementById("failure-message");
+      if (lastErr && msgEl) {
+        msgEl.textContent = lastErr;
+      }
+    })();
+  </script>
+</body>
+</html>
