@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulir Pendaftaran Resmi dan Konfirmasi Pembayaran">
+  <title>Formulir Pendaftaran</title>
+  <link id="site-favicon" rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div id="inapp-browser-gate" class="inapp-overlay" hidden>
+    <div class="inapp-card" role="dialog" aria-modal="true" aria-labelledby="inapp-title">
+      <div class="status-pill status-pill-warning">PERHATIAN BROWSER</div>
+      <h2 id="inapp-title" class="inapp-heading">Buka Halaman di Browser Utama</h2>
+      <p class="inapp-desc">Anda membuka tautan ini melalui browser bawaan aplikasi media sosial. Agar proses unggah bukti pembayaran berjalan lancar, silakan buka tautan ini di <strong>Google Chrome</strong> atau <strong>Safari</strong>.</p>
+      <ol class="inapp-steps">
+        <li>Tekan tombol <strong>Salin Link</strong> di bawah ini.</li>
+        <li>Buka aplikasi <strong>Chrome</strong> atau <strong>Safari</strong> di perangkat Anda.</li>
+        <li>Tempel (Paste) tautan pada kolom alamat browser lalu muat halaman.</li>
+      </ol>
+      <div class="inapp-url-box" id="inapp-url-display"></div>
+      <button type="button" id="copy-url-btn" class="btn btn-primary btn-block">Salin Link</button>
+      <p id="copy-url-feedback" class="copy-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <main id="main-app" class="page-shell">
+    <article class="form-card">
+      <div id="header-banner-wrap" class="header-banner-wrap">
+        <img id="header-banner-img" class="header-banner-img" src="assets/img/header-banner.webp" alt="Banner Pendaftaran">
+      </div>
+
+      <header class="form-header">
+        <h1 id="event-title" class="event-title">Formulir Pendaftaran</h1>
+        <p id="event-subtitle" class="event-subtitle">Lengkapi data diri dan unggah bukti transfer sesuai nominal unik yang tertera.</p>
+      </header>
+
+      <div id="form-global-alert" class="alert-box alert-danger" role="alert" hidden></div>
+
+      <form id="registration-form" class="form-body" novalidate>
+        <section class="form-section" aria-labelledby="section-identity-title">
+          <h2 id="section-identity-title" class="section-title">1. Data Peserta</h2>
+
+          <div class="field-group">
+            <label for="full_name" class="field-label">Nama Lengkap <span class="required-mark">*</span></label>
+            <input type="text" id="full_name" name="full_name" class="field-input" maxlength="100" placeholder="Masukkan nama lengkap sesuai identitas" autocomplete="name" required>
+            <p class="field-hint">Hanya huruf, spasi, serta tanda petik ('), titik (.), dan koma (,).</p>
+            <p id="error-full_name" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="whatsapp" class="field-label">Nomor WhatsApp Aktif <span class="required-mark">*</span></label>
+            <input type="tel" id="whatsapp" name="whatsapp" class="field-input" inputmode="tel" maxlength="16" placeholder="Contoh: 081234567890 atau +6281234567890" autocomplete="tel" required>
+            <p class="field-hint">Hanya angka 0-9 dan maksimal satu tanda + di awal. 2 digit terakhir digunakan sebagai kode unik transfer.</p>
+            <p id="error-whatsapp" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="email" class="field-label">Alamat Email <span class="required-mark">*</span></label>
+            <input type="email" id="email" name="email" class="field-input" maxlength="120" placeholder="nama@domain.com" autocomplete="email" required>
+            <p class="field-hint">Kode Registrasi dan tiket QR Code akan dikirim ke alamat email ini.</p>
+            <p id="error-email" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div id="extra-fields-container"></div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-package-title">
+          <h2 id="section-package-title" class="section-title">2. Paket dan Jumlah</h2>
+
+          <div id="package-container" class="field-group"></div>
+          <div id="quantity-container" class="field-group"></div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-payment-title">
+          <h2 id="section-payment-title" class="section-title">3. Rincian Pembayaran</h2>
+
+          <div class="payment-summary-card">
+            <div class="summary-row">
+              <span>Harga Satuan</span>
+              <strong id="unit-price-display">Rp 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Jumlah</span>
+              <strong id="quantity-display">1</strong>
+            </div>
+            <div class="summary-row">
+              <span>Kode Unik (2 Digit Terakhir WA)</span>
+              <strong id="unique-code-display">Rp 0</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="nominal-total-row">
+              <div>
+                <span class="nominal-label">Total Nominal Transfer</span>
+                <div id="total-amount-display" class="nominal-value">Rp 0</div>
+              </div>
+              <button type="button" id="copy-amount-btn" class="btn btn-copy">Salin Nominal</button>
+            </div>
+            <p id="copy-amount-feedback" class="copy-feedback" aria-live="polite"></p>
+            <p class="payment-note">Transfer <strong>persis sesuai nominal di atas</strong> hingga 2 digit terakhir agar sistem dapat memverifikasi pembayaran Anda.</p>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Rekening / Tujuan Transfer</span>
+            <div id="payment-methods-list" class="bank-list"></div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-receipt-title">
+          <h2 id="section-receipt-title" class="section-title">4. Bukti Pembayaran</h2>
+
+          <div class="field-group">
+            <label for="receipt-input" class="field-label">Unggah Foto Bukti Transfer <span class="required-mark">*</span></label>
+            <div id="upload-dropzone" class="upload-dropzone">
+              <input type="file" id="receipt-input" name="receipt" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" required>
+              <p class="upload-title">Pilih file gambar bukti transfer</p>
+              <p id="upload-spec-hint" class="upload-hint">Format yang diterima: JPG, JPEG, PNG, atau WEBP (Maksimal 5 MB).</p>
+              <button type="button" id="select-file-btn" class="btn btn-secondary">Pilih Gambar</button>
+            </div>
+            <p id="error-receipt" class="field-error" aria-live="polite"></p>
+
+            <div id="receipt-preview-box" class="preview-card" hidden>
+              <div class="preview-media">
+                <img id="receipt-preview-img" class="preview-img" src="" alt="Pratinjau Bukti Transfer">
+              </div>
+              <div class="preview-details">
+                <p id="receipt-file-name" class="preview-filename"></p>
+                <p id="receipt-meta-text" class="preview-meta"></p>
+                <p id="ocr-status-text" class="ocr-status-line" hidden></p>
+                <button type="button" id="remove-receipt-btn" class="btn btn-outline-danger btn-sm">Ganti Gambar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="hp_website">Website</label>
+          <input type="text" id="hp_website" name="hp_website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div id="turnstile-wrapper" class="field-group" hidden>
+          <div id="turnstile-widget"></div>
+          <p id="error-turnstile" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-block">Kirim Pendaftaran</button>
+        </div>
+      </form>
+    </article>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/image-compressor.js"></script>
+  <script src="assets/js/ocr-checker.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/form-builder.js"></script>
+</body>
+</html>
