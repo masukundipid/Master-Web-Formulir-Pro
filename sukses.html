@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Konfirmasi Pendaftaran Diterima">
+  <title>Pendaftaran Berhasil</title>
+  <link id="site-favicon" rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <main class="page-shell">
+    <article class="form-card status-card">
+      <div class="status-pill status-pill-success">PENDAFTARAN DITERIMA</div>
+      <h1 class="status-heading">Data Pendaftaran Berhasil Dikirim</h1>
+      <p class="status-description">Terima kasih. Data pendaftaran dan bukti pembayaran Anda telah masuk ke sistem kami. <strong>Kode Registrasi beserta QR Code tiket akan dikirimkan ke alamat email Anda</strong> setelah pembayaran diverifikasi oleh admin.</p>
+
+      <div id="submission-summary-wrap" class="summary-card" hidden>
+        <h2 class="summary-card-title">Ringkasan Pendaftaran</h2>
+        <dl class="summary-list">
+          <div class="summary-item">
+            <dt>ID Antrean</dt>
+            <dd id="sum-id" class="mono-text">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Waktu Kirim</dt>
+            <dd id="sum-time">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Nama Lengkap</dt>
+            <dd id="sum-name">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Nomor WhatsApp</dt>
+            <dd id="sum-wa">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Email Tujuan Tiket</dt>
+            <dd id="sum-email">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Paket / Kategori</dt>
+            <dd id="sum-package">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Jumlah</dt>
+            <dd id="sum-qty">-</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Nominal Transfer</dt>
+            <dd id="sum-amount" class="mono-text"><strong>-</strong></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div id="no-summary-note" class="alert-box alert-info" hidden>
+        Silakan periksa kotak masuk atau folder spam pada email yang Anda daftarkan untuk menerima konfirmasi tiket resmi.
+      </div>
+
+      <div class="status-actions">
+        <a href="index.html" class="btn btn-secondary btn-block">Kembali ke Halaman Formulir</a>
+      </div>
+    </article>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var faviconEl = document.getElementById("site-favicon");
+      if (faviconEl && typeof FAVICON_URL === "string" && FAVICON_URL.trim() !== "") {
+        faviconEl.href = FAVICON_URL.trim();
+      }
+      if (typeof EVENT_TITLE === "string" && EVENT_TITLE.trim() !== "") {
+        document.title = "Pendaftaran Berhasil - " + EVENT_TITLE.trim();
+      }
+      var raw = sessionStorage.getItem("mwfp_last_submission");
+      var wrap = document.getElementById("submission-summary-wrap");
+      var fallbackNote = document.getElementById("no-summary-note");
+      if (!raw) {
+        if (fallbackNote) {
+          fallbackNote.hidden = false;
+        }
+        return;
+      }
+      try {
+        var data = JSON.parse(raw);
+        if (!data || typeof data !== "object") {
+          throw new Error("Invalid data");
+        }
+        document.getElementById("sum-id").textContent = data.submission_id || "-";
+        document.getElementById("sum-time").textContent = data.submitted_at || "-";
+        document.getElementById("sum-name").textContent = data.full_name || "-";
+        document.getElementById("sum-wa").textContent = data.whatsapp || "-";
+        document.getElementById("sum-email").textContent = data.email || "-";
+        document.getElementById("sum-package").textContent = data.package_label || "-";
+        document.getElementById("sum-qty").textContent = String(data.quantity || 1);
+        var amountNum = Number(data.total_amount || 0);
+        var formatted = amountNum > 0
+          ? "Rp " + Math.round(amountNum).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+          : "-";
+        document.getElementById("sum-amount").textContent = formatted;
+        wrap.hidden = false;
+      } catch (err) {
+        if (fallbackNote) {
+          fallbackNote.hidden = false;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
